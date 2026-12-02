@@ -6,7 +6,7 @@ dentária em Belo Horizonte desde 1975 (Av. Afonso Pena, 262, sala 1602, Centro)
 preços publicados), explica como enviar casos de todo o Brasil e leva o contato para o WhatsApp de pedidos.
 
 - **Hospedagem oficial:** Cloudflare Workers Assets via Wrangler.
-- **Domínio canônico:** informado em `SITE_BASE`; no Cloudflare Pages, `CF_PAGES_URL` é usado automaticamente quando não há domínio personalizado.
+- **Domínio canônico:** [laboratoriodentalaraujo.com.br](https://laboratoriodentalaraujo.com.br/). `SITE_BASE` é um override explícito para configurações controladas.
 - **Páginas:** 25 (home, hub de serviços + 8 serviços, sobre, envio, perguntas, contato,
   blog + 6 artigos, política de privacidade e termos de uso), mais a 404.
 - **Tecnologia:** HTML e CSS estáticos gerados por Node.js/ESM, com JavaScript puro (sem
@@ -52,7 +52,7 @@ Detalhes, diagrama mermaid e papel de cada módulo: [docs/ARQUITETURA.md](docs/A
 
 ## Como gerar o site
 
-Requisitos: **Node.js** e as dependências do projeto (`npm install`). O build de produção não
+Requisitos: **Node.js 24** (versão em `.node-version`) e dependências instaladas com `npm ci`. O build de produção não
 depende de runtime de backend, banco de dados, API ou servidor de aplicação.
 
 ```bash
@@ -63,14 +63,13 @@ npm run serve                    # http://127.0.0.1:8766 com os cabeçalhos loca
 Para gerar canonical, sitemap e JSON-LD para um domínio personalizado, configure a base antes do build:
 
 ```powershell
-$env:SITE_BASE = 'https://seu-dominio-cloudflare.com.br'
+$env:SITE_BASE = 'https://laboratoriodentalaraujo.com.br'
 npm run build
 ```
 
-`SITE_BASE` deve ser uma URL HTTPS sem query string ou fragmento. Em um build do Cloudflare Pages,
-`CF_PAGES_URL` é injetado pelo próprio Cloudflare e serve como fallback para o endereço automático
-`pages.dev`. Em Workers Builds, o build pode publicar sem domínio configurado usando URLs relativas;
-fora de um build automático do Cloudflare, `SITE_BASE` continua obrigatório.
+Sem override, o build usa o domínio oficial, inclusive em prévias. `SITE_BASE` deve ser uma origem
+HTTPS sem caminho, credenciais, query ou fragmento. Endereços técnicos `workers.dev` e `pages.dev`
+não podem virar o canonical do site.
 
 O build monta CSS/JS a partir dos módulos, copia assets, combina o layout compartilhado com as
 rotas em `src/site/pages`, gera as 25 páginas + 404, o
@@ -79,10 +78,11 @@ rotas em `src/site/pages`, gera as 25 páginas + 404, o
 `npm run migrate:static` é uma ferramenta pontual de migração/recaptura do `dist` validado para
 `src/site`. Não faz parte do build normal e não deve ser executada para editar conteúdo existente.
 
-Checagem completa antes de publicar (precisa de `npm install` e do Playwright com Chromium):
+Checagem completa antes de publicar (precisa de `npm ci` e do Playwright com Chromium):
 
 ```bash
-npm install
+npm ci
+npm audit --audit-level=high
 npm run qa                       # build + lint HTML/CSS/JS + QA estrutural Node
 npm run serve                    # em outro terminal, para os checks de navegador
 npm run a11y                     # acessibilidade (com npm run serve rodando)
@@ -147,14 +147,12 @@ ImageMagick local, remove metadados e gera WebP/AVIF/JPEG conforme o tipo. Detal
 O caminho oficial é o Wrangler, usando `wrangler.jsonc` e `dist/` como assets estáticos:
 
 ```bash
-SITE_BASE=https://seu-dominio-cloudflare.com.br npm run build
+SITE_BASE=https://laboratoriodentalaraujo.com.br npm run build
 npm run deploy
 ```
 
-No Cloudflare Pages, o build conectado ao GitHub pode usar `CF_PAGES_URL` automaticamente; em Workers
-Builds, o primeiro deploy pode usar URLs relativas enquanto não houver domínio configurado. Defina
-`SITE_BASE` depois com o endereço `workers.dev` gerado se quiser canonical, sitemap e JSON-LD absolutos.
-No Wrangler fora de um build automático, use `$env:SITE_BASE = 'https://seu-dominio-cloudflare.com.br'` antes dos comandos.
+Produção, build local e prévias usam por padrão a mesma origem canônica. Não configure
+`SITE_BASE` com o endereço automático do Cloudflare.
 `npm run deploy` executa o build e `wrangler deploy`; esta etapa requer autenticação Cloudflare.
 
 Depois de publicar, use o mesmo valor de `SITE_BASE` no `npm run qa:live` para validar o domínio oficial.
@@ -172,7 +170,7 @@ campo `name` do `wrangler.jsonc`). Configuração em uso no painel (Worker → S
 | Comando de build | `npm run build` |
 | Comando de deploy | `npx wrangler deploy` |
 | Caminhos observados | incluir `*` |
-| Variável de build | `SITE_BASE=https://laboratorio-araujo.gandratecnologia.workers.dev` |
+| Variável de build | `SITE_BASE=https://laboratoriodentalaraujo.com.br` |
 
 Builds de branches que **não** são `main` (preview do PR) usam outro comando de deploy no mesmo painel
 (Worker → Settings → Build → *Non-production branch deployments* / *Preview*):
@@ -182,15 +180,18 @@ Builds de branches que **não** são `main` (preview do PR) usam outro comando d
 | Builds em branches não-produção | **ligado** |
 | Comando de build | `npm run build` (igual à produção) |
 | Comando de deploy (preview) | `npx wrangler versions upload` (ou `npm run deploy:preview`) |
-| Variável `SITE_BASE` | a mesma da produção (ou omitir: o build aceita `WORKERS_CI=1` e gera URLs relativas) |
+| Variável `SITE_BASE` | a mesma da produção (ou omitir: o padrão é o domínio oficial) |
 
 Não use `npx wrangler deploy` no preview: isso publicaria em produção. Não use `npx wrangler preview`
 (comando antigo / incompatível com nome de branch com `/`). Se o check *Workers Builds* falhar em **0 s**
 sem log útil, a causa está no painel (comando de preview, builds de non-main desligados, ou app GitHub
 sem acesso ao repo). Não há o que corrigir só no código.
 
-Endereço atual: <https://laboratorio-araujo.gandratecnologia.workers.dev>. Ao ligar um domínio próprio,
-troque o valor de `SITE_BASE` na variável de build.
+Endereço público: <https://laboratoriodentalaraujo.com.br/>. O alias `workers.dev` permanece
+disponível para verificação, mas a regra de headers exige `X-Robots-Tag: noindex` apenas nele.
+Após publicar, execute `CHECK_WORKERS_ALIAS=1 npm run qa:live -- https://laboratoriodentalaraujo.com.br`.
+Um redirecionamento externo por host deve ser tratado separadamente no Cloudflare; `_redirects`
+dos assets não filtra o host de origem.
 
 Se os pushes pararem de gerar builds e o painel mostrar "Este projeto está desconectado da sua conta Git",
 o app **Cloudflare Workers and Pages** perdeu acesso ao repositório: em GitHub → Settings → Applications →
@@ -200,8 +201,7 @@ criar outro Worker nem commits vazios.
 ## Definir ou trocar o domínio canônico
 
 1. Configure o domínio personalizado no projeto Cloudflare e aponte o DNS conforme o painel.
-2. Defina **`SITE_BASE`** (sem barra no final) no ambiente de build/deploy; no Pages, o endereço automático
-   pode ser obtido por `CF_PAGES_URL`, e em Workers use o `workers.dev` gerado pelo projeto.
+2. Defina **`SITE_BASE`** (sem barra no final) com o novo domínio oficial no ambiente de build/deploy.
 3. Rode o build e publique. Cadastre o domínio no Search Console / Bing e envie o sitemap.
 
 ## O que não está neste repositório (de propósito)

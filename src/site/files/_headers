@@ -27,3 +27,7 @@
   Content-Type: text/plain; charset=utf-8
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+# O alias técnico continua acessível para verificação, mas não deve ser indexado.
+https://laboratorio-araujo.gandratecnologia.workers.dev/*
+  X-Robots-Tag: noindex

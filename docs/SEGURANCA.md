@@ -169,7 +169,7 @@ descreve isso; se entrar analytics, atualize a política (seção Cookies) e a C
 - **Não** use `innerHTML`, `style=""`, `<style>`, `onclick=""` ou scripts de CDN: a CSP bloqueia,
   e o lint acusa.
 - Mudou o script inline? Nada a fazer: o build recalcula o hash.
-- Depois de publicar: `node tools/qa-live.mjs https://laboratorio-araujo.gandratecnologia.workers.dev`.
+- Depois de publicar: `CHECK_WORKERS_ALIAS=1 node tools/qa-live.mjs https://laboratoriodentalaraujo.com.br`.
 - De tempos em tempos: `npm audit`.
 
 ### Adicionar Google Analytics 4 (se o dono quiser)

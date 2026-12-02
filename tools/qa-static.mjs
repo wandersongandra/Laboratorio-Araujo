@@ -201,6 +201,12 @@ for (const source of scriptSrc.filter((item) => item.startsWith("'sha256-"))) {
   if (!inlineHashes.has(source)) fail(`CSP com hash de script que não existe mais: ${source}`);
 }
 const otherRules = headersFile.split(/\r?\n(?=\S)/).filter((block) => !block.startsWith('#') && block !== globalRule);
+const technicalHost = 'https://laboratorio-araujo.gandratecnologia.workers.dev/*';
+const noindexRules = otherRules.filter((block) => /^\s+X-Robots-Tag:.*\bnoindex\b/im.test(block));
+if (noindexRules.length !== 1 || noindexRules[0].split(/\r?\n/)[0] !== technicalHost
+  || globalHeaders.has('x-robots-tag')) {
+  fail('_headers: noindex deve ser aplicado apenas ao endereço técnico, nunca ao domínio oficial');
+}
 for (const block of otherRules) {
   for (const line of block.split(/\r?\n/).slice(1)) {
     const key = line.match(/^\s+([A-Za-z-]+):/)?.[1].toLowerCase();
