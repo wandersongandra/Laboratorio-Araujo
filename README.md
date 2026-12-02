@@ -179,13 +179,13 @@ Builds de branches que **não** são `main` (preview do PR) usam outro comando d
 |---|---|
 | Builds em branches não-produção | **ligado** |
 | Comando de build | `npm run build` (igual à produção) |
-| Comando de deploy (preview) | `npx wrangler versions upload` (ou `npm run deploy:preview`) |
+| Comando de deploy (preview) | `npx wrangler preview` (ou `npm run deploy:preview`) |
 | Variável `SITE_BASE` | a mesma da produção (ou omitir: o padrão é o domínio oficial) |
 
-Não use `npx wrangler deploy` no preview: isso publicaria em produção. Não use `npx wrangler preview`
-(comando antigo / incompatível com nome de branch com `/`). Se o check *Workers Builds* falhar em **0 s**
-sem log útil, a causa está no painel (comando de preview, builds de non-main desligados, ou app GitHub
-sem acesso ao repo). Não há o que corrigir só no código.
+O comando de prévia usa o bloco `previews` do `wrangler.jsonc`. Ele pode ficar vazio porque o
+site não tem bindings específicos da prévia. Não use `npx wrangler deploy` em branches de prévia:
+esse comando publica em produção. Confira no log se a falha ocorreu no build ou na etapa de prévia
+antes de alterar o painel.
 
 Endereço público: <https://laboratoriodentalaraujo.com.br/>. O alias `workers.dev` permanece
 disponível para verificação, mas a regra de headers exige `X-Robots-Tag: noindex` apenas nele.
