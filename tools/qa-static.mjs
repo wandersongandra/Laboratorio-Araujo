@@ -47,7 +47,17 @@ async function checkReferences(name, html) {
     const parsed = new URL(reference, 'https://local.invalid');
     if (parsed.origin !== 'https://local.invalid') continue;
     const file = targetFile(reference);
-    if (file && !(await exists(file))) fail(`${name}: referência interna ausente ${reference}`);
+    if (!file) continue;
+    if (!(await exists(file))) {
+      fail(`${name}: referência interna ausente ${reference}`);
+      continue;
+    }
+    if (reference.startsWith('/') && parsed.hash && file.endsWith('.html')) {
+      const target = await readFile(file, 'utf8');
+      const id = decodeURIComponent(parsed.hash.slice(1));
+      const ids = [...target.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+      if (!ids.includes(id)) fail(`${name}: âncora interna ausente ${reference}`);
+    }
   }
 }
 
