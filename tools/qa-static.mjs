@@ -136,6 +136,28 @@ const production = locations[0]?.match(/^(https?:\/\/[^/]+)/)?.[1];
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (production && !robots.includes(`Sitemap: ${production}/sitemap.xml`)) fail('robots.txt sem Sitemap correspondente');
 
+// O robots.txt do projeto usa um grupo por agente. Valide o arquivo efetivamente exportado.
+const crawlGroups = robots.split(/\r?\n\s*\r?\n/).map((group) => group
+  .split(/\r?\n/).map((line) => line.replace(/#.*/, '').trim().toLowerCase()).filter(Boolean));
+const searchAgents = ['oai-searchbot', 'chatgpt-user', 'claude-searchbot', 'claude-user',
+  'perplexitybot', 'perplexity-user', 'googlebot', 'bingbot'];
+for (const agent of searchAgents) {
+  const groups = crawlGroups.filter((group) => group.includes(`user-agent: ${agent}`));
+  if (groups.length !== 1 || !groups[0].includes('allow: /') || groups[0].some((line) => /^disallow:\s*\//.test(line))) {
+    fail(`robots.txt: acesso de busca não confirmado para ${agent}`);
+  }
+}
+for (const name of ['llms.txt', 'llms-full.txt']) {
+  const llms = await readFile(join(dist, name), 'utf8');
+  if (!/pontes fixas em zircônia/i.test(llms) || /pontes (?:fixas )?em zircônia e e-max/i.test(llms)) {
+    fail(`${name}: diferencie pontes de zircônia e trabalhos em E-Max`);
+  }
+  if (!/sem dados identificáveis do paciente|não inclua dados identificáveis do paciente/i.test(llms)) {
+    fail(`${name}: falta orientação de privacidade no primeiro contato`);
+  }
+  if (/workers\.dev\b/.test(llms)) fail(`${name}: aponte para o domínio oficial, não para a prévia`);
+}
+
 const pdfs = files.filter((path) => path.endsWith('.pdf')).map(rel);
 for (const pdf of pdfs) if (pdf !== 'assets/docs/requisicao-laboratorio-de-protese.pdf') fail(`PDF não permitido: ${pdf}`);
 
