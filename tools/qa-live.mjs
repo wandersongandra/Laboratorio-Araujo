@@ -16,6 +16,7 @@ for (const location of locations) {
   const response = await get(path);
   if (response.status !== 200) { fail(`${path} → ${response.status}`); continue; }
   const html = await response.text();
+  if (/\bnoindex\b/i.test(response.headers.get('x-robots-tag') || '')) fail(`${path}: domínio oficial com noindex`);
   if (!html.includes(`<link rel="canonical" href="${location}"`)) fail(`${path}: canonical divergente`);
 }
 
@@ -54,6 +55,24 @@ if (legacy.status !== 301 || !legacy.headers.get('location')?.endsWith('/contato
 }
 const oldPdf = await get('/assets/docs/tabela-precos-2026.pdf');
 if (oldPdf.status === 200) fail('PDF antigo ainda responde 200');
+
+// Opcional: depois de publicar, confira que o endereço alternativo não compete na busca.
+if (process.env.CHECK_WORKERS_ALIAS === '1') {
+  const techOrigin = 'https://laboratorio-araujo.gandratecnologia.workers.dev';
+  for (const path of ['/', '/servicos/?check=canonical']) {
+    const response = await fetch(`${techOrigin}${path}`, { redirect: 'manual' });
+    const noindex = /\bnoindex\b/i.test(response.headers.get('x-robots-tag') || '');
+    const location = response.headers.get('location');
+    if ([301, 308].includes(response.status) && location === `${base}${path}`) continue;
+    if (response.status === 200 && noindex) {
+      const html = await response.text();
+      const canonical = new URL(path, base);
+      canonical.search = '';
+      if (html.includes(`<link rel="canonical" href="${canonical.href}"`)) continue;
+    }
+    fail(`alias ${path}: esperado redirecionamento para o domínio oficial ou noindex com canonical oficial`);
+  }
+}
 
 console.log(`\n${failures.length} falha(s); ${locations.length} URLs verificadas`);
 process.exit(failures.length ? 1 : 0);

@@ -47,7 +47,17 @@ async function checkReferences(name, html) {
     const parsed = new URL(reference, 'https://local.invalid');
     if (parsed.origin !== 'https://local.invalid') continue;
     const file = targetFile(reference);
-    if (file && !(await exists(file))) fail(`${name}: referência interna ausente ${reference}`);
+    if (!file) continue;
+    if (!(await exists(file))) {
+      fail(`${name}: referência interna ausente ${reference}`);
+      continue;
+    }
+    if (reference.startsWith('/') && parsed.hash && file.endsWith('.html')) {
+      const target = await readFile(file, 'utf8');
+      const id = decodeURIComponent(parsed.hash.slice(1));
+      const ids = [...target.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+      if (!ids.includes(id)) fail(`${name}: âncora interna ausente ${reference}`);
+    }
   }
 }
 
@@ -126,6 +136,28 @@ const production = locations[0]?.match(/^(https?:\/\/[^/]+)/)?.[1];
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (production && !robots.includes(`Sitemap: ${production}/sitemap.xml`)) fail('robots.txt sem Sitemap correspondente');
 
+// O robots.txt do projeto usa um grupo por agente. Valide o arquivo efetivamente exportado.
+const crawlGroups = robots.split(/\r?\n\s*\r?\n/).map((group) => group
+  .split(/\r?\n/).map((line) => line.replace(/#.*/, '').trim().toLowerCase()).filter(Boolean));
+const searchAgents = ['oai-searchbot', 'chatgpt-user', 'claude-searchbot', 'claude-user',
+  'perplexitybot', 'perplexity-user', 'googlebot', 'bingbot'];
+for (const agent of searchAgents) {
+  const groups = crawlGroups.filter((group) => group.includes(`user-agent: ${agent}`));
+  if (groups.length !== 1 || !groups[0].includes('allow: /') || groups[0].some((line) => /^disallow:\s*\//.test(line))) {
+    fail(`robots.txt: acesso de busca não confirmado para ${agent}`);
+  }
+}
+for (const name of ['llms.txt', 'llms-full.txt']) {
+  const llms = await readFile(join(dist, name), 'utf8');
+  if (!/pontes fixas em zircônia/i.test(llms) || /pontes (?:fixas )?em zircônia e e-max/i.test(llms)) {
+    fail(`${name}: diferencie pontes de zircônia e trabalhos em E-Max`);
+  }
+  if (!/sem dados identificáveis do paciente|não inclua dados identificáveis do paciente/i.test(llms)) {
+    fail(`${name}: falta orientação de privacidade no primeiro contato`);
+  }
+  if (/workers\.dev\b/.test(llms)) fail(`${name}: aponte para o domínio oficial, não para a prévia`);
+}
+
 const pdfs = files.filter((path) => path.endsWith('.pdf')).map(rel);
 for (const pdf of pdfs) if (pdf !== 'assets/docs/requisicao-laboratorio-de-protese.pdf') fail(`PDF não permitido: ${pdf}`);
 
@@ -201,6 +233,12 @@ for (const source of scriptSrc.filter((item) => item.startsWith("'sha256-"))) {
   if (!inlineHashes.has(source)) fail(`CSP com hash de script que não existe mais: ${source}`);
 }
 const otherRules = headersFile.split(/\r?\n(?=\S)/).filter((block) => !block.startsWith('#') && block !== globalRule);
+const technicalHost = 'https://laboratorio-araujo.gandratecnologia.workers.dev/*';
+const noindexRules = otherRules.filter((block) => /^\s+X-Robots-Tag:.*\bnoindex\b/im.test(block));
+if (noindexRules.length !== 1 || noindexRules[0].split(/\r?\n/)[0] !== technicalHost
+  || globalHeaders.has('x-robots-tag')) {
+  fail('_headers: noindex deve ser aplicado apenas ao endereço técnico, nunca ao domínio oficial');
+}
 for (const block of otherRules) {
   for (const line of block.split(/\r?\n/).slice(1)) {
     const key = line.match(/^\s+([A-Za-z-]+):/)?.[1].toLowerCase();

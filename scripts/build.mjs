@@ -16,21 +16,17 @@ const sourceFiles = join(root, 'src', 'site', 'files');
 const sourceLayout = join(root, 'src', 'site', 'layout');
 const siteData = JSON.parse(await readFile(join(root, 'src', 'site', 'data', 'site.json'), 'utf8'));
 const dist = join(root, 'dist');
-const configuredBase = process.env.SITE_BASE?.trim() || process.env.CF_PAGES_URL?.trim();
-const cloudflareBuild = process.env.CF_PAGES === '1' || process.env.WORKERS_CI === '1';
-if (!configuredBase && !cloudflareBuild) {
-  throw new Error('SITE_BASE é obrigatório fora de um build automático do Cloudflare.');
+const officialOrigin = 'https://laboratoriodentalaraujo.com.br';
+const configuredBase = process.env.SITE_BASE?.trim() || officialOrigin;
+const parsedBase = new URL(configuredBase);
+if (parsedBase.protocol !== 'https:' || parsedBase.username || parsedBase.password
+  || parsedBase.pathname !== '/' || parsedBase.search || parsedBase.hash) {
+  throw new Error('SITE_BASE deve ser uma origem HTTPS sem credenciais, caminho, query ou fragmento.');
 }
-
-if (configuredBase) {
-  const parsedBase = new URL(configuredBase);
-  if (parsedBase.protocol !== 'https:' || parsedBase.username || parsedBase.password || parsedBase.search || parsedBase.hash) {
-    throw new Error('SITE_BASE deve ser uma URL HTTPS sem credenciais, query string ou fragmento.');
-  }
+if (/(^|\.)(workers|pages)\.dev$/i.test(parsedBase.hostname)) {
+  throw new Error('SITE_BASE deve usar o domínio oficial, não um endereço técnico do Cloudflare.');
 }
-
-const base = configuredBase ? configuredBase.replace(/\/$/, '') : '';
-if (!base) console.warn('aviso: SITE_BASE não definido; URLs canônicas e sitemap serão relativos até o domínio Cloudflare ser configurado.');
+const base = parsedBase.origin;
 const tokens = {
   '{{SITE_BASE}}': base,
   '{{PHONE_1_TEL}}': siteData.phone1Tel, '{{PHONE_2_TEL}}': siteData.phone2Tel,

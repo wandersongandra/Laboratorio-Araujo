@@ -169,7 +169,7 @@ descreve isso; se entrar analytics, atualize a política (seção Cookies) e a C
 - **Não** use `innerHTML`, `style=""`, `<style>`, `onclick=""` ou scripts de CDN: a CSP bloqueia,
   e o lint acusa.
 - Mudou o script inline? Nada a fazer: o build recalcula o hash.
-- Depois de publicar: `node tools/qa-live.mjs https://laboratorio-araujo.gandratecnologia.workers.dev`.
+- Depois de publicar: `CHECK_WORKERS_ALIAS=1 node tools/qa-live.mjs https://laboratoriodentalaraujo.com.br`.
 - De tempos em tempos: `npm audit`.
 
 ### Adicionar Google Analytics 4 (se o dono quiser)
@@ -190,3 +190,11 @@ descreve isso; se entrar analytics, atualize a política (seção Cookies) e a C
    um banner de consentimento.
 5. Os cliques em WhatsApp, telefone e mapa já têm `data-track="…"`, e `main.js` os envia ao
    `dataLayer` quando ele existe; com o GA4 ativo, viram eventos sem mudar o HTML.
+
+## Cloudflare e descoberta por IA
+
+- A zona oficial possui HTTPS obrigatório, versão mínima TLS 1.2, TLS 1.3 e regras gerenciadas. A política de borda do site estático bloqueia métodos diferentes de GET, HEAD e OPTIONS somente nos dois nomes públicos do Araújo. O tráfego de leitura continua permitido. Se o projeto introduzir um endpoint que aceite escrita, rever a regra antes de publicá-lo.
+- No painel **Controle de rastreamento de IA**, verificamos que OAI-SearchBot, Claude-SearchBot e PerplexityBot não estão bloqueados. A opção Bot Preference Sync está ligada: depois de mudanças ali, conferir o robots.txt efetivamente entregue pelo domínio, além das regras WAF e dos eventos do serviço.
+- O arquivo robots.txt explicita acesso para busca e para consultas sob demanda. Treinamento é uma finalidade diferente, com configuração independente; esta revisão não muda a política de treinamento existente. Não conceder permissão de firewall usando somente o texto do User-Agent.
+- llms.txt e llms-full.txt resumem apenas informações públicas e referenciam páginas oficiais; não são mecanismos de autenticação, nem garantia de citação ou indexação. Não cadastrar prontuários, dados de casos ou identificadores de pacientes nesses arquivos.
+- Referências: [OpenAI Crawlers](https://developers.openai.com/api/docs/bots) e [Cloudflare robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/).

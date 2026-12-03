@@ -8,7 +8,7 @@ Valores: sob orçamento, pelo WhatsApp {{WHATSAPP_DISPLAY}} ou pelos telefones {
 
 ## Fatos rápidos
 
-- Fundação: 8 de setembro de 1975, em Belo Horizonte (50 anos)
+- Fundação: 8 de setembro de 1975, em Belo Horizonte
 - Fundadores: Edison Araújo e Pedro Paulo Araújo
 - Equipe: Mais de 40 profissionais qualificados
 - Estrutura: Sede própria no Ed. Mesbla, com 10 salas
@@ -16,7 +16,7 @@ Valores: sob orçamento, pelo WhatsApp {{WHATSAPP_DISPLAY}} ou pelos telefones {
 - Atendimento: Seg. a sex., das 08:00 às 18:00
 - Área atendida: Coleta e entrega em BH, na Grande BH e em MG; atendimento para todo o Brasil
 - Serviços: Zircônia, E-Max, metalocerâmica, protocolo, PPR, prótese total, flexível, resinas, placas e ortodontia
-- Orçamento: Sob orçamento, pelo WhatsApp ou pelo telefone
+- Orçamento: pelo WhatsApp ou telefone. No primeiro contato, informe o tipo de trabalho, a etapa e a cidade, sem dados identificáveis do paciente.
 - Contato: WhatsApp {{WHATSAPP_DISPLAY}} · {{PHONE_1_DISPLAY}} · {{PHONE_2_DISPLAY}}
 
 ## Páginas principais
@@ -25,14 +25,14 @@ Valores: sob orçamento, pelo WhatsApp {{WHATSAPP_DISPLAY}} ou pelos telefones {
 - [Serviços]({{SITE_BASE}}/servicos/): todos os tipos de prótese
 - [Sobre]({{SITE_BASE}}/sobre/): história e estrutura
 - [Trabalhos]({{SITE_BASE}}/trabalhos/): fotos reais de próteses feitas no laboratório, por categoria
-- [Envio para todo o Brasil]({{SITE_BASE}}/envio-para-todo-brasil/): como enviar casos
+- [Coleta em BH e região e envio nacional]({{SITE_BASE}}/envio-para-todo-brasil/): confirme coleta em BH, Contagem e Betim pelo CEP; combine frete e retorno para outros estados. Prazo de referência: 7 dias úteis por etapa, mais o transporte.
 - [Perguntas frequentes]({{SITE_BASE}}/perguntas-frequentes/): prazos, urgência, garantia, pagamento
 - [Contato]({{SITE_BASE}}/contato/): telefones, WhatsApp, endereço e como pedir orçamento
 
 ## Serviços
 
 - [Prótese sobre implante e protocolo]({{SITE_BASE}}/servicos/protese-sobre-implante/): Barra de protocolo até 6 elementos, barra clips, guia cirúrgico e coroa sobre implante. Sob orçamento.
-- [Zircônia e E-Max]({{SITE_BASE}}/servicos/zirconia-e-max/): Facetas, coroas, restaurados e pontes em zircônia e E-Max, prontos com glaze. Sob orçamento.
+- [Zircônia e E-Max]({{SITE_BASE}}/servicos/zirconia-e-max/): Facetas, coroas e restaurações em zircônia ou E-Max. Pontes fixas em zircônia. Sob orçamento.
 - [Metalocerâmica e RMF]({{SITE_BASE}}/servicos/metaloceramica/): Coroa e ponte metalocerâmica, restaurado e coroa metálica, veneer e núcleo. Sob orçamento.
 - [PPR (Roach)]({{SITE_BASE}}/servicos/protese-parcial-removivel-ppr/): PPR com armação Roach nacional, tipo Wisil, Dental D ou Flexidy. Sob orçamento.
 - [Prótese total (PTR)]({{SITE_BASE}}/servicos/protese-total/): PTR simples, palato incolor, Coloform, dupla prensagem e Sistema Tomas Gomes. Sob orçamento.
