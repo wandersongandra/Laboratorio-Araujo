@@ -8,7 +8,7 @@ O site apresenta o laboratório ao público correto, com fotos próprias, servi�
 
 A página inicial acumulava efeitos visuais, números animados, uma galeria automática e um botão fixo que podia cobrir conteúdo em telas pequenas. A revisão simplifica a experiência, preserva a identidade e mantém o acesso ao WhatsApp no cabeçalho e nas chamadas de contato.
 
-**Percepção de artificialidade** 7/10 antes e 3/10 como estimativa editorial após as alterações. A escala vai de 0 (natural) a 10 (muito artificial). São avaliações subjetivas da composição e do movimento, sem pesquisa com usuários. A nota posterior precisa de confirmação visual na prévia.
+**Percepção de artificialidade** 7/10 antes e 3/10 como estimativa editorial após as alterações. A escala vai de 0 (natural) a 10 (muito artificial). São avaliações subjetivas da composição e do movimento, sem pesquisa com usuários. A nota posterior foi revista visualmente na prévia e permanece uma estimativa editorial.
 
 ## Evidências e decisões
 
@@ -42,7 +42,7 @@ Há uma divergência que merece confirmação com a direção. O site usa “des
 
 A revisão visual da produção incluiu desktop, tablet de 768 × 1024 e celular de 390 × 844. A inspeção do código abrangeu fontes de páginas, estilos, scripts, configuração e testes. Não houve acesso a Search Console, Perfil da Empresa, dados comerciais ou métricas de usuários reais. Não foram enviados contatos nem pedidos de orçamento durante a auditoria.
 
-A prévia deve ser revisada antes da publicação. Conferir menu por teclado e toque, galeria manual, links de contato, mapa sob demanda, páginas de serviços e comportamento em 404. Validar a data histórica e a identidade visual com a direção. Os resultados dos testes locais são registrados na descrição da proposta de mudança.
+A prévia foi revisada em desktop, 390 × 844 e 768 × 1024. O submenu móvel abriu e fechou com Escape, o link de processo atualizou a URL e não apareceram erros no console durante essa navegação. A revisão visual integral de todas as páginas permanece pendente. Conferir menu por teclado e toque, galeria manual, links de contato, mapa sob demanda, páginas de serviços e comportamento em 404. Validar a data histórica e a identidade visual com a direção. Os resultados dos testes locais são registrados na descrição da proposta de mudança.
 
 ## Verificação local
 
@@ -57,3 +57,5 @@ O ambiente de revisão foi reconstruído a partir das fontes do commit base. Par
 - Navegar pela galeria manual e abrir a página de envio.
 - Conferir os contatos e a carga do mapa sob demanda sem enviar mensagens.
 - Validar o CI, a resposta 404, canonical e sitemap na versão publicada.
+
+A compilação da prévia na Cloudflare concluiu com sucesso. A produção permanece inalterada.
