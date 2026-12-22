@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+
+const root = new URL('../', import.meta.url);
+const source = path => readFile(new URL('src/site/pages/' + path + '/index/main.html', root), 'utf8');
+
+test('Orientações de envio apontam para o artigo de requisição', async () => {
+  const html = await source('envio-para-todo-brasil');
+  assert.match(html, /href="\/blog\/requisicao-para-laboratorio-de-protese\/"/);
+  assert.doesNotMatch(html, /href="\/blog\/requisicao-para-laboratorio-de-protese\/">modelo de requisição em PDF</);
+});
+
+test('FAQ oferece caminhos para envio e requisição', async () => {
+  const html = await source('perguntas-frequentes');
+  assert.match(html, /href="\/envio-para-todo-brasil\/"/);
+  assert.match(html, /href="\/blog\/requisicao-para-laboratorio-de-protese\/"/);
+});
+
+test('Guia de zircônia liga a galeria e à logística', async () => {
+  const html = await source('blog/zirconia-ou-e-max-qual-indicar');
+  assert.match(html, /href="\/trabalhos\/#coroas"/);
+  assert.match(html, /href="\/envio-para-todo-brasil\/"/);
+  const gallery = await source('trabalhos');
+  assert.match(gallery, /id="coroas"/);
+});
+
+test('Páginas referenciadas existem no código-fonte', async () => {
+  for (const page of ['envio-para-todo-brasil', 'blog/requisicao-para-laboratorio-de-protese', 'trabalhos']) {
+    await access(new URL('src/site/pages/' + page + '/index/main.html', root));
+  }
+});
