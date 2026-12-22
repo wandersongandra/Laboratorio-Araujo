@@ -24,7 +24,7 @@
 .nav__more svg{width:14px;height:14px;fill:none;stroke:currentcolor;stroke-width:1.6;transition:transform .25s}
 .nav__group.open .nav__more svg{transform:rotate(180deg)}
 .nav__drop{position:absolute;top:100%;left:0;min-width:300px;background:var(--white);border:1px solid var(--rule);box-shadow:0 18px 40px -24px rgba(14,27,44,.35);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s var(--ease)}
-.nav__group:hover .nav__drop,.nav__group:focus-within .nav__drop,.nav__group.open .nav__drop{opacity:1;visibility:visible;transform:none}
+.nav__group.open .nav__drop{opacity:1;visibility:visible;transform:none}
 .nav__drop a{display:flex;justify-content:space-between;gap:16px;padding:10px 18px;font-size:.93rem;color:var(--ink-2);text-decoration:none}
 .nav__drop a:hover{background:var(--paper);color:var(--ink)}
 .nav__drop a i{font:500 .7rem/1.6 var(--mono);color:var(--muted);font-style:normal}
@@ -39,3 +39,5 @@
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 
+
+.header:focus-within{transform:none}

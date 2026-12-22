@@ -43,9 +43,9 @@ const cssBundle = [
   'pages-home.css', 'components.css', 'pages-internal.css', 'motion.css', 'layout-responsive.css',
 ];
 const jsBundle = [
-  '00-helpers.js', '01-rastreamento.js', '02-ancoras.js', '03-cabecalho.js', '04-revelacoes.js',
-  '05-indice.js', '06-mapa.js', '07-contadores.js', '08-faixa.js', '09-timeline.js',
-  '10-acordeao.js', '11-antes-depois.js', '12-galeria.js', '13-atmosfera.js', '14-leitura.js',
+  '00-helpers.js', '01-rastreamento.js', '03-cabecalho.js',
+  '06-mapa.js',
+  '10-acordeao.js', '11-antes-depois.js', '12-galeria.js',
 ];
 
 const cssHeader = '/* Laboratório Dental Araújo. CSS gerado (bundle). Fontes em src/assets/css/; ver docs/ARQUITETURA.md. */\n';

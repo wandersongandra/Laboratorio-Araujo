@@ -24,7 +24,7 @@
   .menu-open{overflow:hidden}
   .brand img{width:auto;height:56px}
   .hero__text,.phero__text,.phero--photo .phero__text{grid-column:1/-1}
-  .hero__media{grid-column:2/-1;margin-top:48px}
+  .hero__media{grid-column:2/-1;margin-top:24px}
   .phero__media{grid-column:1/-1;margin-top:36px;max-width:620px}
   .phero__media .frame{aspect-ratio:3/2}
   .shead__n{grid-column:1/-1;width:120px;margin-bottom:22px}
@@ -46,7 +46,6 @@
   .tl{grid-template-columns:1fr 1fr;gap:0 24px}
   .tl li{padding-bottom:40px;border-top:1px solid rgba(255,255,255,.45)}
   .tl::before{display:none}
-  .tl__bar{display:none}
   .tiles{grid-template-columns:repeat(2,1fr)}
   .story__fig{grid-column:1/-1;max-width:620px}
   .cta h2,.cta__side{grid-column:1/-1}
@@ -89,8 +88,6 @@
   .ccards{grid-template-columns:1fr}
   .footer__grid{grid-template-columns:1fr;gap:32px}
   .footer__sign{margin-left:0;text-align:left}
-  .wa{right:14px;bottom:66px;padding:0;width:52px;justify-content:center}
-  .wa span{display:none}
   .meta span{margin-right:12px;padding-right:0}
   .prose .steps li{padding-left:40px}
   .map{aspect-ratio:1/1}
@@ -147,3 +144,11 @@ picture{display:contents}
   .strip__link{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.gal__a img{transition:none}.gal__a:hover img{transform:none}}
+
+/* Sem JavaScript, os links principais continuam disponíveis em telas pequenas. */
+@media (max-width:1024px){
+  html:not(.js) .header{position:static}
+  html:not(.js) .header__inner{height:auto;flex-wrap:wrap;padding-block:12px}
+  html:not(.js) .nav{position:static;transform:none;visibility:visible;flex-basis:100%;overflow:visible;padding:0}
+  html:not(.js) .burger,html:not(.js) .nav__more{display:none}
+}
