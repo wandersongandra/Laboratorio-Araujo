@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const eslint = join(root, 'node_modules', 'eslint', 'bin', 'eslint.js');
 const bundle = [
-  '00-helpers.js', '01-rastreamento.js', '02-ancoras.js', '03-cabecalho.js', '04-revelacoes.js',
-  '05-indice.js', '06-mapa.js', '07-contadores.js', '08-faixa.js', '09-timeline.js',
-  '10-acordeao.js', '11-antes-depois.js', '12-galeria.js', '13-atmosfera.js', '14-leitura.js',
+  '00-helpers.js', '01-rastreamento.js', '03-cabecalho.js',
+  '06-mapa.js',
+  '10-acordeao.js', '11-antes-depois.js', '12-galeria.js',
 ];
 const header = '/**\n * Laboratório Dental Araújo. Interações (JS gerado a partir de src/assets/js/modules).\n */\n';
 const modules = await Promise.all(bundle.map((name) => readFile(join(root, 'src', 'assets', 'js', 'modules', name), 'utf8')));
