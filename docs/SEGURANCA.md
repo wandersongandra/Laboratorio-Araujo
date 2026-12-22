@@ -1,5 +1,11 @@
 # Segurança do site
 
+## Atualização de 22/12/2026
+
+O domínio oficial entrega HSTS de 15552000 segundos (seis meses), configurado na borda Cloudflare. O arquivo `src/site/files/_headers` foi alinhado a esse valor. As seções históricas abaixo registram a configuração anterior em workers.dev. A verificação `npm run test:security` valida a política no código e `npm run qa:live -- https://laboratoriodentalaraujo.com.br` verifica a resposta publicada. Alterações na borda exigem revisão conjunta do código.
+
+O alerta de `semver` foi tratado no lockfile com a versão 7.8.6. O workflow de segurança executa a auditoria de dependências e o QA em PRs, na main e semanalmente.
+
 Revisão de 24/10/2026, atualizada em 27/10/2026. Site estático: não há backend, banco, login, formulário, cookie ou
 dado pessoal coletado; a superfície de ataque se resume ao que o navegador carrega. O objetivo foi
 deixar o navegador recusar qualquer coisa que não seja do próprio site.

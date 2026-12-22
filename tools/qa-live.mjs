@@ -1,3 +1,4 @@
+import { HSTS_MAX_AGE, isProtectedStatus } from './security-policy.mjs';
 /** Smoke test do site publicado; não altera o ambiente remoto. */
 const base = (process.argv[2] || process.env.SITE_BASE || '').replace(/\/$/, '');
 if (!base) throw new Error('Informe SITE_BASE ou passe a URL como argumento.');
@@ -24,7 +25,7 @@ const notFound = await get('/qa-pagina-inexistente/');
 if (notFound.status !== 404) fail(`404 → ${notFound.status}`);
 const expectedHeaders = {
   'content-security-policy': /frame-ancestors 'none'/,
-  'strict-transport-security': /^max-age=\d+$/,
+  'strict-transport-security': new RegExp('^max-age=' + HSTS_MAX_AGE + '$'),
   'x-content-type-options': /^nosniff$/,
   'x-frame-options': /^DENY$/,
   'referrer-policy': /^strict-origin-when-cross-origin$/,
@@ -46,7 +47,7 @@ for (const path of ['/', '/contato/', '/assets/fonts/plex-sans.woff2', '/qa-pagi
 
 for (const path of ['/_headers', '/_redirects', '/.assetsignore', '/.env', '/.dev.vars', '/package.json', '/wrangler.jsonc', '/.git/config', '/README.md', '/assets/js/main.js.map']) {
   const response = await get(path);
-  if (response.status !== 404) fail(`${path} deveria ser 404 e respondeu ${response.status}`);
+  if (!isProtectedStatus(path, response.status)) fail(`${path} deveria estar protegido e respondeu ${response.status}`);
 }
 
 const legacy = await get('/tabela-de-precos/');
