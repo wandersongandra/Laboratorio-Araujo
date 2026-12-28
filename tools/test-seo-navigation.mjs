@@ -30,3 +30,15 @@ test('Páginas referenciadas existem no código-fonte', async () => {
     await access(new URL('src/site/pages/' + page + '/index/main.html', root));
   }
 });
+
+test('Busca local identifica a cidade e mantém links de atendimento', async () => {
+  const head = await readFile(new URL('src/site/pages/index/head.html', root), 'utf8');
+  const home = await readFile(new URL('src/site/pages/index/main.html', root), 'utf8');
+  const contact = await source('contato');
+  assert.match(head, /<title>Laboratório de Prótese em Belo Horizonte \| Dental Araújo<\/title>/);
+  assert.match(home, /<h1[^>]*>Laboratório de prótese dentária em Belo Horizonte/);
+  for (const page of [home, contact]) {
+    assert.match(page, /href="\/envio-para-todo-brasil\/"/);
+    assert.match(page, /Belo Horizonte/);
+  }
+});
