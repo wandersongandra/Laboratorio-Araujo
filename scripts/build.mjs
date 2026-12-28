@@ -45,6 +45,7 @@ const cssBundle = [
 const jsBundle = [
   "00-helpers.js",
   "01-rastreamento.js",
+  "02-consentimento.js",
   "03-cabecalho.js",
   "04-revelacoes.js",
   "05-indice.js",

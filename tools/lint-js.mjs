@@ -9,6 +9,7 @@ const eslint = join(root, 'node_modules', 'eslint', 'bin', 'eslint.js');
 const bundle = [
   "00-helpers.js",
   "01-rastreamento.js",
+  "02-consentimento.js",
   "03-cabecalho.js",
   "04-revelacoes.js",
   "05-indice.js",

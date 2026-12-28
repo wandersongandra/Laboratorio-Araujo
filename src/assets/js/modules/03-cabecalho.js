@@ -74,3 +74,5 @@
       a.setAttribute('aria-current', 'page');
     }
   });
+  document.documentElement.classList.add('nav-ready');
+

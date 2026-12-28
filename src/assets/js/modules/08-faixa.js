@@ -1,5 +1,5 @@
   // A cópia é apenas visual. Sem JS ou com movimento reduzido, a lista segue manual.
-  if (!reduce) $$('.strip').forEach(strip => {
+  $$('.strip').forEach(strip => {
     const list = $('.strip__set', strip);
     const rail = $('.strip__rail', strip);
     const button = $('[data-strip-toggle]', strip);
@@ -14,4 +14,5 @@
       button.setAttribute('aria-pressed', String(paused));
       button.textContent = paused ? 'Continuar' : 'Pausar';
     });
+    strip.classList.add('strip-ready');
   });

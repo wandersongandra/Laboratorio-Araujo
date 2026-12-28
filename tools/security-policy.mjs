@@ -23,6 +23,10 @@ export function validateSecurityHeaders(headers) {
   }
   if (!directives.get('script-src')?.split(' ').includes("'self'") ||
       /unsafe-inline|unsafe-eval|\*/.test(csp)) errors.push('CSP permite scripts inseguros');
+  if (directives.get('script-src') !== "'self' https://www.googletagmanager.com/gtag/js"
+      || directives.get('connect-src') !== "'self' https://www.google-analytics.com https://region1.google-analytics.com"
+      || directives.get('require-trusted-types-for') !== "'script'"
+      || directives.get('trusted-types') !== 'lda-analytics') errors.push('CSP: origens de medição ou Trusted Types divergentes');
   if (headers['x-content-type-options'] !== 'nosniff') errors.push('nosniff ausente');
   if (headers['x-frame-options'] !== 'DENY') errors.push('X-Frame-Options divergente');
   return errors;
