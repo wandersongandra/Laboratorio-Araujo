@@ -29,13 +29,13 @@ test('25 páginas indexáveis têm canonical exato, JSON-LD coerente e datas sin
     assert.doesNotMatch(page, /<script>[^<]/, url);
   }
 });
-test('404 não está no sitemap; script-src permite apenas o domínio próprio', async () => {
+test('404 não está no sitemap; CSP limita a tag de medição e mantém Trusted Types', async () => {
   assert.ok(!sitemap.includes('/404'));
   assert.match(await read('dist/404.html'), /name="robots" content="noindex/);
   const headers = await read('dist/_headers');
-  assert.match(headers, /script-src 'self';/);
-  assert.match(headers, /connect-src 'self';/);
-  assert.match(headers, /require-trusted-types-for 'script'; trusted-types 'none'/);
+  assert.match(headers, /script-src 'self' https:\/\/www\.googletagmanager\.com\/gtag\/js;/);
+  assert.match(headers, /connect-src 'self' https:\/\/www\.google-analytics\.com https:\/\/region1\.google-analytics\.com;/);
+  assert.match(headers, /require-trusted-types-for 'script'; trusted-types lda-analytics/);
 });
 test('Título, description e dados estruturados da home incluem prótese dentária e BH por extenso', () => {
   const page = html.find(x => x.url === site + '/').page;

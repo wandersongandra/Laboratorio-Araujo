@@ -1,5 +1,7 @@
 # Segurança do site
 
+As seções históricas descrevem o site sem Analytics. Para a candidata com consentimento, consulte a seção Google Analytics 4 ao final deste documento.
+
 ## Atualização de 22/12/2026
 
 O domínio oficial entrega HSTS de 15552000 segundos (seis meses), configurado na borda Cloudflare. O arquivo `src/site/files/_headers` foi alinhado a esse valor. As seções históricas abaixo registram a configuração anterior em workers.dev. A verificação `npm run test:security` valida a política no código e `npm run qa:live -- https://laboratoriodentalaraujo.com.br` verifica a resposta publicada. Alterações na borda exigem revisão conjunta do código.
@@ -178,24 +180,13 @@ descreve isso; se entrar analytics, atualize a política (seção Cookies) e a C
 - Depois de publicar: `CHECK_WORKERS_ALIAS=1 node tools/qa-live.mjs https://laboratoriodentalaraujo.com.br`.
 - De tempos em tempos: `npm audit`.
 
-### Adicionar Google Analytics 4 (se o dono quiser)
+### Google Analytics 4 na candidata de 28/12/2026
 
-1. Crie `src/assets/js/ga.js` com o código de inicialização (`window.dataLayer = …;
-   gtag('config', 'G-XXXX')`), **sem** script inline.
-2. No shell compartilhado (`src/site/layout/before-main.html`), antes de `main.js`, inclua
-   `<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>` e
-   `<script src="/assets/js/ga.js" defer></script>`.
-3. Em `src/site/files/_headers`, acrescente:
-   - `script-src … https://www.googletagmanager.com`
-   - `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`
-   - `img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com`
-   - Trusted Types: o gtag.js cria `<script src>` por JS, o que `require-trusted-types-for 'script'`
-     bloqueia. Teste antes; se houver violação, remova `require-trusted-types-for 'script'; trusted-types 'none'`
-     da CSP e registre o motivo aqui.
-4. Com analytics vem a LGPD: publique uma política de privacidade e, se usar cookies de anúncio,
-   um banner de consentimento.
-5. Os cliques em WhatsApp, telefone e mapa já têm `data-track="…"`, e `main.js` os envia ao
-   `dataLayer` quando ele existe; com o GA4 ativo, viram eventos sem mudar o HTML.
+A configuração anterior sem Analytics está documentada nas seções históricas. A candidata adiciona consentimento básico no módulo `02-consentimento.js`. A tag só é carregada após aceite no domínio oficial. Recusar mantém a medição desligada. Revogar desativa a tag, tenta apagar os cookies de medição e recarrega a página.
+
+A CSP limita o caminho da tag, as origens de coleta e a política Trusted Types ao nome `lda-analytics`. O código restringe a URL aceita pela política. Não habilitar Google Signals, publicidade ou medição otimizada. Os eventos de financeiro são excluídos.
+
+Os testes locais verificam comandos e consentimento com a tag simulada. Antes de liberar tráfego, verificar em navegador real a compatibilidade da tag com a CSP, as requisições enviadas e o recebimento no GA4. A biblioteca do Google pode mudar sem alteração no repositório. Revisar a política de privacidade e a configuração se o comportamento mudar.
 
 ## Cloudflare e descoberta por IA
 

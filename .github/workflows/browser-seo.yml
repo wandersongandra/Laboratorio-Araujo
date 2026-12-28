@@ -36,4 +36,6 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8766/ > /dev/null
           npm run test:browser
+          npm run test:analytics:browser
           npm run a11y
+
