@@ -35,8 +35,12 @@ test('Busca local identifica a cidade e mantém links de atendimento', async () 
   const head = await readFile(new URL('src/site/pages/index/head.html', root), 'utf8');
   const home = await readFile(new URL('src/site/pages/index/main.html', root), 'utf8');
   const contact = await source('contato');
-  assert.match(head, /<title>Laboratório de Prótese em Belo Horizonte \| Dental Araújo<\/title>/);
+  assert.match(head, /<title>Laboratório de prótese dentária em Belo Horizonte \| LDA<\/title>/);
   assert.match(home, /<h1[^>]*>Laboratório de prótese dentária em Belo Horizonte/);
+  assert.match(home, /<p class="ledger-note">Para combinar coleta[^<]*<a href="\/envio-para-todo-brasil\/"/);
+  assert.match(home, /<a href="\/contato\/#orcamento">dados para solicitar orçamento<\/a>/);
+  assert.match(contact, /<p class="ledger-note">O laboratório fica no Edifício Mesbla[^<]*<a href="\/envio-para-todo-brasil\/"/);
+  assert.match(contact, /id="orcamento"/);
   for (const page of [home, contact]) {
     assert.match(page, /href="\/envio-para-todo-brasil\/"/);
     assert.match(page, /Belo Horizonte/);

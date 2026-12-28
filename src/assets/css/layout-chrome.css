@@ -41,3 +41,14 @@
 
 
 .header:focus-within{transform:none}
+
+/* O link de serviços continua navegável sem JavaScript. */
+html:not(.nav-ready) .nav__more{display:none}
+
+.motion-toggle{display:none;flex:none;width:40px;height:40px;place-items:center;padding:0;background:transparent;border:1px solid var(--rule);color:var(--ink);cursor:pointer;border-radius:2px}
+.motion-toggle svg{width:20px;height:20px;fill:none;stroke:currentcolor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.motion-toggle__play,.motion-toggle[aria-pressed="true"] .motion-toggle__pause{display:none}
+.motion-toggle[aria-pressed="true"] .motion-toggle__play{display:block}
+@media (prefers-reduced-motion:no-preference){.motion-toggle:not([hidden]){display:grid}}
+@media (max-width:1024px) and (prefers-reduced-motion:no-preference){.motion-toggle:not([hidden]){margin-left:auto}.motion-toggle:not([hidden])+.burger{margin-left:0}}
+@media (max-width:380px){.header__inner{gap:10px}.brand img{max-width:calc(100vw - 156px);object-fit:contain}}

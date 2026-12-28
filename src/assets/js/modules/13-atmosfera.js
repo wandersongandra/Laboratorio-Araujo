@@ -1,5 +1,5 @@
   const stages = $$('.hero, .phero--photo');
-  if (!reduce && stages.length && matchMedia('(pointer: fine)').matches) {
+  if (stages.length && matchMedia('(pointer: fine)').matches) {
     stages.forEach(stage => {
       const media = $('.hero__media, .phero__media', stage);
       if (!media) return;
@@ -16,6 +16,7 @@
         media.style.setProperty('--ty', ty.toFixed(2) + 'deg');
       };
       stage.addEventListener('pointermove', ev => {
+        if (motionPreference.matches || document.documentElement.classList.contains('motion-paused')) return;
         const box = media.getBoundingClientRect();
         if (!box.width || !box.height) return;
         const x = (ev.clientX - box.left) / box.width;

@@ -20,7 +20,7 @@ function chromePath() {
   return p && existsSync(p) ? p : undefined;
 }
 
-const browser = await chromium.launch({ executablePath: chromePath() });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE || chromePath() });
 let total = 0;
 for (const [w, h] of [[1366, 850], [390, 844]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });

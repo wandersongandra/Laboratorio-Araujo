@@ -72,9 +72,9 @@ x-permitted-cross-domain-policies: none
 ### Por que cada escolha
 
 - **CSP sem `unsafe-inline`/`unsafe-eval`, sem `*`.** Tudo é `'self'`. Exceções, e o motivo:
-  - `script-src 'sha256-…'`: o único script inline (`document.documentElement.classList.add('js')`)
-    precisa rodar antes do CSS para evitar "piscada" das animações. Liberado só por hash; o QA
-    confere que o hash da CSP bate com o script e que não sobra hash antigo.
+  - Na revisão de 28/12/2026, o script executável inline foi eliminado: a classe de revelação
+    só é aplicada após registrar os observadores. A CSP da candidata usa `script-src 'self'`,
+    sem hash obsoleto. Os exemplos acima são registros históricos de produção.
   - `img-src data:`: a imagem vazia `src="data:,"` do visualizador de fotos de `/trabalhos/`
     (é trocada pela foto ao abrir). Nenhuma imagem externa é permitida.
   - `frame-src https://www.google.com https://maps.google.com`: o mapa em `/contato/` e na home,
