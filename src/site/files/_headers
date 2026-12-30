@@ -19,6 +19,8 @@
   Cache-Control: public, max-age=604800
 /assets/icons/*
   Cache-Control: public, max-age=604800
+/assets/docs/*
+  Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800
 /site.webmanifest

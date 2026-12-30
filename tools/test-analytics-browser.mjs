@@ -7,11 +7,19 @@ const local = 'http://127.0.0.1:8766';
 const browser = await chromium.launch();
 const context = await browser.newContext();
 let tagRequests = 0;
+let closing = false;
 await context.route('**/*', async route => {
+  if (closing) return route.abort().catch(() => {});
   const url = new URL(route.request().url());
   if (url.origin === origin) {
-    const response = await route.fetch({url: local + url.pathname + url.search, maxRedirects:0});
-    return route.fulfill({response});
+    try {
+      const response = await route.fetch({url: local + url.pathname + url.search, maxRedirects:0});
+      if (closing) return;
+      return await route.fulfill({response});
+    } catch (error) {
+      if (closing) return;
+      throw error;
+    }
   }
   if (url.origin === 'https://www.googletagmanager.com' && url.pathname === '/gtag/js') {
     tagRequests++;
@@ -42,4 +50,9 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem('lda-analytics-consent-v1')), 'denied');
   assert.deepEqual(errors, []);
   console.log('Consentimento no navegador validado com tag simulada.');
-} finally { await context.close(); await browser.close(); }
+} finally {
+  closing = true;
+  await context.unrouteAll({ behavior: 'ignoreErrors' });
+  await context.close();
+  await browser.close();
+}

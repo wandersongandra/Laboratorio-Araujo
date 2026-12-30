@@ -100,3 +100,30 @@ test('Revelações falham abertas quando o observador não existe ou lança erro
     assert.deepEqual(classes, []);
   }
 });
+
+test('Serviços não duplicam preload de imagem AVIF/WebP no mesmo media e priorizam o LCP', () => {
+  const services = html.filter(({ url }) => /\/servicos\/[^/]+\/$/.test(new URL(url).pathname));
+  assert.equal(services.length, 8);
+  for (const { url, page } of services) {
+    const preloads = [...page.matchAll(/<link rel="preload" as="image"[^>]+>/g)].map(m => m[0]);
+    const byMedia = new Map();
+    for (const tag of preloads) {
+      const media = tag.match(/media="([^"]+)"/)?.[1] || 'all';
+      const type = tag.match(/type="([^"]+)"/)?.[1] || 'unknown';
+      assert.match(tag, /fetchpriority="high"/, `${url}: preload sem fetchpriority="high"`);
+      const types = byMedia.get(media) || [];
+      assert.ok(!types.length, `${url}: preload duplicado para media=${media} (${types.join(', ')}, ${type})`);
+      types.push(type);
+      byMedia.set(media, types);
+    }
+  }
+});
+
+test('Rodapé global rastreia telefones e Google Maps; cache de PDF está configurado', async () => {
+  const home = html.find(x => x.url === site + '/').page;
+  const footer = home.match(/<footer class="footer">[\s\S]*?<\/footer>/)?.[0] || '';
+  assert.equal([...footer.matchAll(/data-track="phone_footer"/g)].length, 2);
+  assert.match(footer, /href="https:\/\/maps\.app\.goo\.gl\/D3UgE8PvNiXERDP37"[^>]*data-track="maps_footer"/);
+  const headers = await read('dist/_headers');
+  assert.match(headers, /\/assets\/docs\/\*\r?\n[ \t]+Cache-Control: public, max-age=604800/);
+});

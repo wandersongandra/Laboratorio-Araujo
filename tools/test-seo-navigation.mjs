@@ -46,3 +46,28 @@ test('Busca local identifica a cidade e mantém links de atendimento', async () 
     assert.match(page, /Belo Horizonte/);
   }
 });
+
+test('Todas as páginas de serviço ligam à galeria de trabalhos e às orientações de envio', async () => {
+  const gallery = await source('trabalhos');
+  const services = [
+    ['servicos/metaloceramica', '#metalo'],
+    ['servicos/placas-de-bruxismo-e-ortodontia', '#placas'],
+    ['servicos/protese-flexivel-flexite', '#flexite'],
+    ['servicos/protese-parcial-removivel-ppr', '#ppr'],
+    ['servicos/protese-sobre-implante', '#implante'],
+    ['servicos/protese-total', '#total'],
+    ['servicos/resinas-e-provisorios', ''],
+    ['servicos/zirconia-e-max', '#coroas'],
+  ];
+  for (const [page, anchor] of services) {
+    const html = await source(page);
+    assert.match(html, new RegExp(`href="/trabalhos/${anchor}"`), page);
+    assert.match(html, /href="\/envio-para-todo-brasil\/"/, page);
+    if (anchor) assert.match(gallery, new RegExp(`id="${anchor.slice(1)}"`), anchor);
+  }
+});
+
+test('Página de contato organiza atalhos de serviço em cards com rastreamento de orçamento', async () => {
+  const contact = await source('contato');
+  assert.match(contact, /class="ccards rv"[\s\S]*data-track="whatsapp_orcamento"[\s\S]*href="\/servicos\/"/);
+});
