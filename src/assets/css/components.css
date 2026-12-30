@@ -78,7 +78,7 @@ summary:focus-visible{outline:2px solid var(--blue-d);outline-offset:4px}
 .ccards>div{padding:22px 22px 26px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .ccards h3{font-size:1.25rem;margin-bottom:8px}
 .ccards p{font-size:.95rem;color:var(--muted);margin:0 0 10px}
-.ccards a{color:var(--ink);font-weight:500}
+.ccards a:not(.btn){color:var(--ink);font-weight:500}
 
 .cta{background:var(--navy);color:#D7E0EC;padding:clamp(64px,8vw,112px) 0;position:relative;overflow:hidden}
 .cta__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
