@@ -9,9 +9,9 @@
     whatsapp_aside: 'whatsapp_click', whatsapp_processo: 'whatsapp_click',
     whatsapp_util: 'whatsapp_click', whatsapp_orcamento: 'quote_whatsapp_click',
     phone: 'phone_click', phone_aside: 'phone_click', phone_cta: 'phone_click',
-    phone_util: 'phone_click', phone_orcamento: 'quote_phone_click',
+    phone_util: 'phone_click', phone_footer: 'phone_click', phone_orcamento: 'quote_phone_click',
     whatsapp_fin: 'finance_click', phone_fin: 'finance_click',
-    maps: 'map_click', email: 'email_click', download_requisicao: 'download_requisicao'
+    maps: 'map_click', maps_footer: 'map_click', email: 'email_click', download_requisicao: 'download_requisicao'
   });
   document.addEventListener('click', e => {
     const el = e.target.closest?.('[data-track]');
