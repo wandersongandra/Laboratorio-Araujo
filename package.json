@@ -14,7 +14,7 @@
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "links": "linkinator http://127.0.0.1:8766 --recurse --skip \"^(?!http://127.0.0.1:8766)\"",
     "a11y": "node tools/a11y.mjs",
-    "qa": "npm run build && npm run lint && node tools/qa-static.mjs && npm run test:seo-navigation && npm run test:editorial && npm run test:security && npm run test:release && npm run test:analytics",
+    "qa": "npm run build && npm run lint && node tools/qa-static.mjs && npm run test:seo-navigation && npm run test:editorial && npm run test:security && npm run test:release && npm run test:analytics && npm run test:worker-host",
     "qa:live": "node tools/qa-live.mjs",
     "links:externos": "linkinator http://127.0.0.1:8766 --recurse --skip \"^(?!http://127.0.0.1:8766|https://www\\.gandra\\.tech)\"",
     "migrate:static": "node tools/migrate-static-site.mjs",
@@ -27,7 +27,8 @@
     "test:release": "node --test tools/test-release-regressions.mjs",
     "test:browser": "node tools/test-browser-regressions.mjs",
     "test:analytics": "node --test tools/test-analytics-consent.mjs",
-    "test:analytics:browser": "node tools/test-analytics-browser.mjs"
+    "test:analytics:browser": "node tools/test-analytics-browser.mjs",
+    "test:worker-host": "node --test tools/test-worker-host-redirect.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
