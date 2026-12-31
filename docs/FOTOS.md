@@ -259,3 +259,4 @@ Nenhuma foto nova entrou no acervo. Só foram gerados recortes 3:2 (`-w-`) de fo
 | Artigo | Capa | Fotos no texto |
 |---|---|---|
 | barra-de-protocolo-o-que-enviar-ao-laboratorio | `estruturas-metalicas-sobre-modelos` | `protese-superior-sobre-implantes` |
+| ppr-roach-dental-d-ou-flexivel | `escultura-ppt-roach-bilateral` (recorte novo) | `ppr-pronta-armacao-metalica`, `grampo-estetico-dental-d` (recorte novo), `flexite` |
