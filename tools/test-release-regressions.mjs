@@ -12,9 +12,9 @@ const html = await Promise.all(routes.map(async ([, url, date]) => {
   const path = new URL(url).pathname;
   return { url, date, page: await read('dist' + path + 'index.html') };
 }));
-test('26 páginas indexáveis têm canonical exato, JSON-LD coerente e datas sincronizadas', () => {
-  assert.equal(routes.length, 26);
-  assert.equal(new Set(routes.map(r => r[1])).size, 26);
+test('27 páginas indexáveis têm canonical exato, JSON-LD coerente e datas sincronizadas', () => {
+  assert.equal(routes.length, 27);
+  assert.equal(new Set(routes.map(r => r[1])).size, 27);
   for (const { url, date, page } of html) {
     assert.match(url, /^https:\/\/laboratoriodentalaraujo\.com\.br\//);
     assert.ok(page.includes('<link rel="canonical" href="' + url + '">'), url);

@@ -80,6 +80,8 @@
   .posts{grid-template-columns:1fr}
   .post{grid-column:1/-1;border-bottom:1px solid var(--rule);padding-bottom:24px}
   .cards{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}
+  .figs .fig .frame{aspect-ratio:3/2}
   .page>.aside{grid-template-columns:1fr}
   .pgrid{grid-template-columns:1fr}
   .pcat{padding:4px 16px 16px}
