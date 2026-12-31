@@ -15,6 +15,7 @@ summary:focus-visible{outline:2px solid var(--blue-d);outline-offset:4px}
 
 /* resumo visível + acordeões das páginas longas (texto completo fica no HTML, só recolhido) */
 .sum{border:1px solid var(--ink);background:var(--white);padding:22px 26px 10px;margin:0 0 8px}
+.prose .sum--in{margin:1.5em 0 1.7em}   /* caixa no meio do texto */
 .sum__h{font:500 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--blue-d);margin:0 0 14px}
 .prose .sum ul{list-style:none;padding:0;margin:0}
 .prose .sum li{position:relative;padding:0 0 12px 26px;margin:0;color:var(--ink);line-height:1.55}

@@ -251,3 +251,11 @@ foi mantida.
 Nenhuma categoria nova foi criada. Solidex e coroa metalo-plástica entraram em **Coroas e
 facetas** por serem coroas/facetas em resina; RMF entrou em **Metalocerâmica** por ser
 estrutura metálica fundida ligada a esse fluxo.
+
+## Capas dos artigos novos (dez/2026 e jan/2027)
+
+Nenhuma foto nova entrou no acervo. Só foram gerados recortes 3:2 (`-w-`) de fotos já aprovadas, sem ampliação.
+
+| Artigo | Capa | Fotos no texto |
+|---|---|---|
+| barra-de-protocolo-o-que-enviar-ao-laboratorio | `estruturas-metalicas-sobre-modelos` | `protese-superior-sobre-implantes` |
