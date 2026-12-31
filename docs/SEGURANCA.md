@@ -8,6 +8,8 @@ O domínio oficial entrega HSTS de 15552000 segundos (seis meses), configurado n
 
 O alerta de `semver` foi tratado no lockfile com a versão 7.8.6. O workflow de segurança executa a auditoria de dependências e o QA em PRs, na main e semanalmente.
 
+Em 31/12/2026, os alertas de `glob`, `ws` e `js-yaml` foram tratados com as versões 15.0.20, 8.23.4 e 4.3.3. São dependências de desenvolvimento e não vão para o site.
+
 Revisão de 24/10/2026, atualizada em 27/10/2026. Site estático: não há backend, banco, login, formulário, cookie ou
 dado pessoal coletado; a superfície de ataque se resume ao que o navegador carrega. O objetivo foi
 deixar o navegador recusar qualquer coisa que não seja do próprio site.
