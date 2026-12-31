@@ -40,7 +40,8 @@ contra o domínio configurado em `SITE_BASE` após cada publicação.
 ## Cabeçalhos
 
 Fonte única: `src/site/files/_headers` (copiado para `dist/_headers` pelo build e aplicado pelo
-Workers Assets). O Worker não tem código e o site em `workers.dev` não tem Cloudflare Rules,
+Workers Assets). O Worker de entrada (`src/worker/index.mjs`) só decide pelo host e repassa os
+assets sem mexer nos cabeçalhos deles; o site em `workers.dev` não tem Cloudflare Rules,
 então não há outra camada que repita cabeçalhos. A regra `/*` tem os cabeçalhos de segurança; as
 demais regras só têm `Cache-Control`/`Content-Type`, e o QA (`tools/qa-static.mjs`) falha se um
 mesmo cabeçalho aparecer em duas regras (o Workers Assets juntaria os valores).

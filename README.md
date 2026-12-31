@@ -187,11 +187,15 @@ site não tem bindings específicos da prévia. Não use `npx wrangler deploy` e
 esse comando publica em produção. Confira no log se a falha ocorreu no build ou na etapa de prévia
 antes de alterar o painel.
 
-Endereço público: <https://laboratoriodentalaraujo.com.br/>. O alias `workers.dev` permanece
-disponível para verificação, mas a regra de headers exige `X-Robots-Tag: noindex` apenas nele.
+Endereço público: <https://laboratoriodentalaraujo.com.br/>. O alias estável
+`laboratorio-araujo.gandratecnologia.workers.dev` responde 301 para a mesma URL no domínio oficial
+(caminho e query preservados), com `X-Robots-Tag: noindex, nofollow`. Quem decide é o Worker de
+entrada `src/worker/index.mjs`, executado antes dos assets (`assets.run_worker_first: true`), porque
+o `_redirects` dos assets não filtra o host de origem. No domínio oficial o Worker devolve a resposta
+dos assets sem alteração, exceto o redirect de barra final, que passa de 307 para 301. Prévias de
+branch e URLs de versão em `*.workers.dev` continuam acessíveis, mas saem com
+`X-Robots-Tag: noindex, nofollow` e `/robots.txt` com `Disallow: /`.
 Após publicar, execute `CHECK_WORKERS_ALIAS=1 npm run qa:live -- https://laboratoriodentalaraujo.com.br`.
-Um redirecionamento externo por host deve ser tratado separadamente no Cloudflare; `_redirects`
-dos assets não filtra o host de origem.
 
 Se os pushes pararem de gerar builds e o painel mostrar "Este projeto está desconectado da sua conta Git",
 o app **Cloudflare Workers and Pages** perdeu acesso ao repositório: em GitHub → Settings → Applications →
