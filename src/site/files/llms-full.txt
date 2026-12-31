@@ -225,6 +225,16 @@ Placas de bruxismo, clareamento e esporte, aparelho anti-ronco, aparelhos ortod�
 
 ## Artigos do blog (resumo e fontes)
 
+### Barra de protocolo: o que enviar ao laboratório para não atrasar o caso – {{SITE_BASE}}/blog/barra-de-protocolo-o-que-enviar-ao-laboratorio/
+Publicado em 2026-12-31. Checklist por etapa: o que vai na caixa, o que escrever na requisição e o que mudou no envio de moldagens com a RDC 1.002 da Anvisa.
+
+- Fonte: Brasil. Agência Nacional de Vigilância Sanitária. Resolução RDC nº 1.002, de 15 de dezembro de 2025, arts. 175, 177 e 182. https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=8542&cod_modulo=310&link=S&numeroAto=00001002&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2025
+- Fonte: Conselho Regional de Odontologia de São Paulo (CROSP). Justiça suspende parte das exigências da RDC da Anvisa para serviços odontológicos que já funcionavam em 16/12/2025. 14 dez. 2026. https://crosp.org.br/noticia/justica-suspende-parte-das-exigencias-da-rdc-da-anvisa-para-servicos-odontologicos-que-ja-funcionavam-em-16-12-2025/
+- Fonte: Papaspyridakos P, Chen CJ, Gallucci GO, Doukoudakis A, Weber HP, Chronopoulos V. Accuracy of implant impressions for partially and completely edentulous patients: a systematic review. International Journal of Oral & Maxillofacial Implants, 29(4):836-845, 2014. https://doi.org/10.11607/jomi.3625
+- Fonte: Kurian N, Wadhwa S. Verification jigs: the key to an accurate fit for implant-supported frameworks. ITI Blog, 12 ago. 2025. https://blog.iti.org/clinical-insights/verification-jigs-the-key-to-an-accurate-fit-for-implant-supported-frameworks/
+- Fonte: Carpentieri J, Greenstein G, Cavallaro J. Hierarchy of restorative space required for different types of dental implant prostheses. Journal of the American Dental Association, 150(8):695-706, 2019. https://doi.org/10.1016/j.adaj.2019.04.015
+- Fonte: Katsoulis J, Takeichi T, Sol Gaviria A, Peter L, Katsoulis K. Misfit of implant prostheses and its impact on clinical outcomes: definition, assessment and a systematic review of the literature. European Journal of Oral Implantology, 10(Suppl 1):121-138, 2017. https://pubmed.ncbi.nlm.nih.gov/28944373/
+
 ### Metalocerâmica ou zircônia: como escolher – {{SITE_BASE}}/blog/metaloceramica-ou-zirconia/
 Publicado em 2026-10-26. Sobrevida, complicações e estética das duas opções, com os números de três revisões sistemáticas e os critérios que costumam pesar em coroas e pontes.
 

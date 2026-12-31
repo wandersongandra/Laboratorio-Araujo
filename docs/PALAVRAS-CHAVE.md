@@ -75,6 +75,7 @@ Prioridade (estimada):
 | `/blog/requisicao-para-laboratorio-de-protese/` **(novo)** | requisição para laboratório de prótese (C) | modelo de requisição de prótese, requisição em PDF, ordem de serviço | "requisição para laboratório de prótese dentária pdf" |
 | `/blog/como-enviar-um-caso-para-o-laboratorio-de-protese/` | como enviar caso para laboratório de prótese (C) | enviar e embalar moldagem, coleta em BH | - |
 | `/blog/barra-de-protocolo-etapas-e-prazos/` | prótese protocolo: etapas (C) | barra de protocolo passo a passo, moldagem de transferência, assentamento passivo | "prótese protocolo etapas", "moldagem de transferência protocolo", "assentamento passivo" |
+| `/blog/barra-de-protocolo-o-que-enviar-ao-laboratorio/` **(novo)** | barra de protocolo: o que enviar (C) | checklist de prótese protocolo, jig de verificação, desinfecção de moldagem (RDC 1.002) | não medida |
 
 **Regras contra canibalização aplicadas:**
 
@@ -94,6 +95,7 @@ Prioridade (estimada):
     - só a home disputa "laboratório de prótese dentária em BH";
     - os serviços usam "em BH" apenas no título/H1 como qualificador;
     - **não** foram criadas páginas por cidade.
+6. **"O que enviar" para protocolo** ficou no artigo novo de checklist; o artigo de etapas segue com "etapas e prazos". Os dois se linkam.
 
 ## 4. O que foi aplicado no site
 

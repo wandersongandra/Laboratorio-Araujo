@@ -42,6 +42,7 @@ Valores: sob orçamento, pelo WhatsApp {{WHATSAPP_DISPLAY}} ou pelos telefones {
 
 ## Blog
 
+- [Barra de protocolo: o que enviar ao laboratório para não atrasar o caso]({{SITE_BASE}}/blog/barra-de-protocolo-o-que-enviar-ao-laboratorio/): Checklist da barra de protocolo por etapa: moldagem, registro, componentes, requisição e a declaração de desinfecção que a Anvisa passou a exigir.
 - [Metalocerâmica ou zircônia: como escolher]({{SITE_BASE}}/blog/metaloceramica-ou-zirconia/): Metalocerâmica ou zircônia em coroas e pontes: o que mostram as revisões sistemáticas, quando cada uma faz sentido e o que enviar ao laboratório.
 - [PPR ou prótese flexível: quando indicar cada uma]({{SITE_BASE}}/blog/ppr-ou-protese-flexivel/): PPR com armação metálica ou prótese flexível? Indicações, limites e o que dizem as revisões, em um guia para dentistas do Laboratório Dental Araújo, BH.
 - [Requisição para laboratório de prótese: modelo para imprimir]({{SITE_BASE}}/blog/requisicao-para-laboratorio-de-protese/): Modelo de requisição para laboratório de prótese dentária em PDF, para imprimir: os campos que não podem faltar, exemplos e erros que geram retrabalho.

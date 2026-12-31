@@ -7,8 +7,8 @@ preços publicados), explica como enviar casos de todo o Brasil e leva o contato
 
 - **Hospedagem oficial:** Cloudflare Workers Assets via Wrangler.
 - **Domínio canônico:** [laboratoriodentalaraujo.com.br](https://laboratoriodentalaraujo.com.br/). `SITE_BASE` é um override explícito para configurações controladas.
-- **Páginas:** 25 (home, hub de serviços + 8 serviços, sobre, envio, perguntas, contato,
-  blog + 6 artigos, política de privacidade e termos de uso), mais a 404.
+- **Páginas:** 26 (home, hub de serviços + 8 serviços, sobre, envio, perguntas, contato,
+  blog + 7 artigos, política de privacidade e termos de uso), mais a 404.
 - **Tecnologia:** HTML e CSS estáticos gerados por Node.js/ESM, com JavaScript puro (sem
   frameworks, sem bibliotecas de terceiros, sem cookies e sem rastreadores). Não existe backend.
   Fontes e imagens ficam no próprio site.
@@ -56,7 +56,7 @@ Requisitos: **Node.js 24** (versão em `.node-version`) e dependências instalad
 depende de runtime de backend, banco de dados, API ou servidor de aplicação.
 
 ```bash
-npm run build                    # recria dist/ (25 páginas + 404)
+npm run build                    # recria dist/ (26 páginas + 404)
 npm run serve                    # http://127.0.0.1:8766 com os cabeçalhos locais
 ```
 
@@ -72,7 +72,7 @@ HTTPS sem caminho, credenciais, query ou fragmento. Endereços técnicos `worker
 não podem virar o canonical do site.
 
 O build monta CSS/JS a partir dos módulos, copia assets, combina o layout compartilhado com as
-rotas em `src/site/pages`, gera as 25 páginas + 404, o
+rotas em `src/site/pages`, gera as 26 páginas + 404, o
 `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, o `_headers` (com a CSP) e o `_redirects`.
 
 `npm run migrate:static` é uma ferramenta pontual de migração/recaptura do `dist` validado para
