@@ -260,3 +260,4 @@ Nenhuma foto nova entrou no acervo. Só foram gerados recortes 3:2 (`-w-`) de fo
 |---|---|---|
 | barra-de-protocolo-o-que-enviar-ao-laboratorio | `estruturas-metalicas-sobre-modelos` | `protese-superior-sobre-implantes` |
 | ppr-roach-dental-d-ou-flexivel | `escultura-ppt-roach-bilateral` (recorte novo) | `ppr-pronta-armacao-metalica`, `grampo-estetico-dental-d` (recorte novo), `flexite` |
+| zirconia-e-max-ou-metaloceramica | `coroas-e-max-modelo-caixa-lda` | `zirconia` (recorte novo), `facetas-e-max-sobre-modelo`, `pontes-metaloceramicas` |

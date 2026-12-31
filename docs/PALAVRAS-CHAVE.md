@@ -77,6 +77,7 @@ Prioridade (estimada):
 | `/blog/barra-de-protocolo-etapas-e-prazos/` | prótese protocolo: etapas (C) | barra de protocolo passo a passo, moldagem de transferência, assentamento passivo | "prótese protocolo etapas", "moldagem de transferência protocolo", "assentamento passivo" |
 | `/blog/barra-de-protocolo-o-que-enviar-ao-laboratorio/` **(novo)** | barra de protocolo: o que enviar (C) | checklist de prótese protocolo, jig de verificação, desinfecção de moldagem (RDC 1.002) | não medida |
 | `/blog/ppr-roach-dental-d-ou-flexivel/` **(novo)** | grampo estético para PPR / Dental D (C) | PPR sem grampo metálico aparente, classe de Kennedy, PPR em extremidade livre | não medida |
+| `/blog/zirconia-e-max-ou-metaloceramica/` **(novo)** | qual coroa indicar (C) | coroa em bruxismo, espaço mínimo para coroa, zircônia monolítica ou estratificada | não medida |
 
 **Regras contra canibalização aplicadas:**
 
@@ -98,6 +99,7 @@ Prioridade (estimada):
     - **não** foram criadas páginas por cidade.
 6. **"O que enviar" para protocolo** ficou no artigo novo de checklist; o artigo de etapas segue com "etapas e prazos". Os dois se linkam.
 7. **Grampo estético e classe de Kennedy** ficaram no artigo novo; o artigo "PPR ou prótese flexível" segue com a comparação entre as duas. Os dois se linkam.
+8. **"Qual coroa indicar"** reúne os três materiais por situação clínica e aponta para os dois comparativos (zircônia x E-Max e metalocerâmica x zircônia), que seguem com os termos deles.
 
 ## 4. O que foi aplicado no site
 

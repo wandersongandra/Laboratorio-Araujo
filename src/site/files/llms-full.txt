@@ -225,6 +225,15 @@ Placas de bruxismo, clareamento e esporte, aparelho anti-ronco, aparelhos ortod�
 
 ## Artigos do blog (resumo e fontes)
 
+### Qual coroa indicar: zircônia, E-Max ou metalocerâmica? – {{SITE_BASE}}/blog/zirconia-e-max-ou-metaloceramica/
+Publicado em 2027-01-14. Guia por situação clínica, com a sobrevida em 5 anos da revisão de 2026, o espaço que cada material pede e o que escrever na requisição.
+
+- Fonte: Pjetursson BE, Pitta J, Balet A, Bjarnadottir GR, Sailer I, Romandini P. A systematic review and meta-analysis evaluating the survival, failure, and complication rates of metal-ceramic, veneered, and monolithic all-ceramic tooth-supported single crowns: Part 1. International Journal of Prosthodontics, 39(3):308-324, 2026. https://doi.org/10.11607/ijp.9633
+- Fonte: Pjetursson BE, Valente NA, Strasding M, Zwahlen M, Liu S, Sailer I. A systematic review of the survival and complication rates of zirconia-ceramic and metal-ceramic single crowns. Clinical Oral Implants Research, 29(Suppl 16):199-214, 2018. https://doi.org/10.1111/clr.13306
+- Fonte: Abdulmajeed A. Posterior tooth preparation for all-ceramic restorations. Inside Dentistry, 18(8):20, 2022. https://insidedentistry.net/2022/08/posterior-tooth-preparation-for-all-ceramic-restorations
+- Fonte: Ivoclar. IPS e.max Press Monolithic Solutions: instructions for use (indicações, contraindicações e espessuras mínimas). https://zoolu.ivoclar.com/zoolu-website/media/document/27583/IPS+e-max+Press+Monolithic+Solutions
+- Fonte: DeLopez TE, et al. Aesthetic posterior crowns with minimal tooth reduction. Dentistry Today, out. 2003. https://www.dentistrytoday.com/sp-1891750579/
+
 ### PPR Roach, Dental D ou flexível: como decidir caso a caso – {{SITE_BASE}}/blog/ppr-roach-dental-d-ou-flexivel/
 Publicado em 2027-01-07. Quando o paciente rejeita o grampo de metal, a prótese flexível não é a única saída. Veja como escolher conforme o espaço a reabilitar, a estética e a manutenção.
 

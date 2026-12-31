@@ -42,6 +42,7 @@ Valores: sob orçamento, pelo WhatsApp {{WHATSAPP_DISPLAY}} ou pelos telefones {
 
 ## Blog
 
+- [Qual coroa indicar: zircônia, E-Max ou metalocerâmica?]({{SITE_BASE}}/blog/zirconia-e-max-ou-metaloceramica/): Zircônia, E-Max ou metalocerâmica em coroas unitárias: guia por situação clínica, com sobrevida em 5 anos, espaço mínimo e o que pôr na requisição.
 - [PPR Roach, Dental D ou flexível: como decidir caso a caso]({{SITE_BASE}}/blog/ppr-roach-dental-d-ou-flexivel/): PPR com armação metálica, grampo estético Dental D ou prótese flexível: como escolher pela classe de Kennedy, pela estética e pela manutenção.
 - [Barra de protocolo: o que enviar ao laboratório para não atrasar o caso]({{SITE_BASE}}/blog/barra-de-protocolo-o-que-enviar-ao-laboratorio/): Checklist da barra de protocolo por etapa: moldagem, registro, componentes, requisição e a declaração de desinfecção que a Anvisa passou a exigir.
 - [Metalocerâmica ou zircônia: como escolher]({{SITE_BASE}}/blog/metaloceramica-ou-zirconia/): Metalocerâmica ou zircônia em coroas e pontes: o que mostram as revisões sistemáticas, quando cada uma faz sentido e o que enviar ao laboratório.
